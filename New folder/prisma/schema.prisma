@@ -1,0 +1,90 @@
+// Prisma schema for Laziz Sweets & Snacks
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MenuItem {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Float
+  category    String   // snacks | sweets | cakes | drinks
+  image       String
+  veg         Boolean  @default(true)
+  bestSeller  Boolean  @default(false)
+  todaysSpecial Boolean @default(false)
+  newArrival  Boolean  @default(false)
+  discount    Int      @default(0) // percentage 0-100
+  rating      Float    @default(4.5)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  customerName  String
+  phone         String
+  email         String
+  address       String
+  paymentMethod String
+  items         String      // JSON string of OrderItem[]
+  subtotal      Float
+  discount      Float       @default(0)
+  total         Float
+  couponCode    String?
+  status        String      @default("Pending")
+  createdAt     DateTime    @default(now())
+}
+
+model BirthdayBooking {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String
+  email        String
+  eventDate    String
+  eventTime    String
+  guests       Int
+  cakeType     String
+  theme        String   // Balloon | Kids | Floral
+  dj           Boolean  @default(false)
+  photography  Boolean  @default(false)
+  catering     Boolean  @default(false)
+  instructions String?
+  status       String   @default("Pending")
+  createdAt    DateTime @default(now())
+}
+
+model Reservation {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  date      String
+  time      String
+  people    Int
+  notes     String?
+  status    String   @default("Confirmed")
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  rating    Int
+  message   String
+  avatar    String?
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  createdAt DateTime @default(now())
+}
